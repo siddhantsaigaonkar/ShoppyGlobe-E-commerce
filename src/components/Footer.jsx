@@ -13,7 +13,7 @@ import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (
-    <footer className="mt-20 bg-gray-950 text-gray-300">
+    <footer className="mt-0 bg-gray-950 text-gray-300">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
         {/* Logo */}
         <div>
