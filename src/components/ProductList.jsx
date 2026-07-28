@@ -1,17 +1,18 @@
-import React, { useEffect, useState } from "react";
 import ProductCard from "./ProductCard";
 import useProducts from "../hooks/useProducts";
 import Loader from "./Loader";
 
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Grid } from "swiper/modules";
+import "swiper/css/grid";
 
+import "swiper/css";
+import "swiper/css/navigation";
 
 export default function ProductList() {
- 
-    const { products, loading, error } = useProducts();
+  const { products, loading, error } = useProducts();
 
   if (error) return <h2>{error}</h2>;
-
-
 
   return (
     <section className="max-w-7xl mx-auto px-4 py-10">
@@ -20,15 +21,39 @@ export default function ProductList() {
           <Loader />
         </div>
       ) : (
-        <div>
-          {" "}
-          <h2 className="text-3xl font-bold mb-8">Featured Products</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+        <>
+          <h2 className="mb-8 text-3xl font-bold">Featured Products</h2>
+
+          <Swiper
+            modules={[Navigation, Grid]}
+            navigation
+            spaceBetween={20}
+            grid={{
+              rows: 2,
+              fill: "row",
+            }}
+            breakpoints={{
+              320: {
+                slidesPerView: 2,
+              },
+              640: {
+                slidesPerView: 2,
+              },
+              768: {
+                slidesPerView: 3,
+              },
+              1024: {
+                slidesPerView: 5,
+              },
+            }}
+          >
             {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <SwiperSlide key={product.id} className="h-auto!">
+                <ProductCard product={product} />
+              </SwiperSlide>
             ))}
-          </div>
-        </div>
+          </Swiper>
+        </>
       )}
     </section>
   );
