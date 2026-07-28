@@ -5,13 +5,14 @@ import logo from "../assets/logo.png";
 import { ShoppingCart } from "lucide-react";
 import { Heart } from "lucide-react";
 import { useSelector } from "react-redux";
+import SearchBar from "./SearchBar";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const items = useSelector((state) => state.cart.items);
-  
-  console.log(items);
+  const wishlistItems = useSelector((state) => state.wishlist.items);
+
 
   const navItems = [
     {
@@ -24,19 +25,20 @@ function Header() {
     },
     {
       name: "All Product",
-      path: "/all-product",
+      path: "/all-products",
     },
+    
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-md">
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between px-4 py-2">
+    <header className="sticky top-0 z-50 bg-white shadow-md relative">
+      <div className="mx-auto flex max-w-[1400px] h-[70px] items-center justify-between px-4 py-2">
         {/* Logo */}
         <Link to="/">
           <img
             src={logo}
             alt="ShoppyGlobe"
-            className="h-10 w-auto transition-transform duration-300 hover:scale-105 md:h-12 lg:h-14"
+            className="h-12 w-auto transition-transform duration-300 hover:scale-105 md:h-12 lg:h-14"
           />
         </Link>
 
@@ -77,17 +79,6 @@ function Header() {
 
         {/* Right Side */}
         <div className="flex items-center gap-4">
-          {/* Desktop Search */}
-          <div className="relative hidden lg:block bg-[#fff7f5]">
-            <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-
-            <input
-              type="text"
-              placeholder="Search products..."
-              className="w-72 rounded-md border border-gray-300 py-2 pl-10 pr-4 outline-none transition focus:border-[#FB4B02]"
-            />
-          </div>
-
           {/* Cart */}
           <NavLink
             to="/cart"
@@ -96,10 +87,24 @@ function Header() {
             <ShoppingCart />
 
             <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#FB4B02] text-[10px] font-semibold text-white">
-            {items.length}
+              {items.length}
             </span>
           </NavLink>
-          <Heart />
+
+          <NavLink
+            to="/wishlist"
+            className="relative text-2xl text-gray-700 transition hover:text-[#FB4B02]"
+          >
+            <Heart
+              className={
+                wishlistItems.length > 0 ? "fill-red-500 text-red-500" : ""
+              }
+            />
+
+            <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#FB4B02] text-[10px] font-semibold text-white">
+              {wishlistItems.length}
+            </span>
+          </NavLink>
 
           {/* Mobile Menu Button */}
           <button
@@ -111,21 +116,8 @@ function Header() {
         </div>
       </div>
 
-      {/* Mobile Search */}
-      <div className="px-4 pb-3 lg:hidden">
-        <div className="relative">
-          <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-
-          <input
-            type="text"
-            placeholder="Search products..."
-            className="w-full rounded-md border border-gray-300 py-2 pl-10 pr-4 outline-none transition focus:border-[#FB4B02] bg-[#fff7f5]"
-          />
-        </div>
-      </div>
-
       {/* Mobile Navigation */}
-      {menuOpen && (
+      {/* {menuOpen && (
         <div className="mx-4 mb-4 rounded-xl bg-white shadow-lg md:hidden">
           <ul className="flex flex-col p-4">
             {navItems.map((item) => (
@@ -156,6 +148,42 @@ function Header() {
               </NavLink>
             </li>
           </ul>
+        </div>
+      )} */}
+
+      {menuOpen && (
+        <div className="absolute top-full left-0 w-full bg-white shadow-lg z-50 md:hidden">
+          <div className="mx-4 my-4 rounded-xl bg-white">
+            <ul className="flex flex-col p-4">
+              {navItems.map((item) => (
+                <li key={item.name}>
+                  <NavLink
+                    to={item.path}
+                    onClick={() => setMenuOpen(false)}
+                    className={({ isActive }) =>
+                      `block rounded-lg px-3 py-3 transition ${
+                        isActive
+                          ? "bg-orange-50 font-semibold text-[#FB4B02]"
+                          : "text-gray-700 hover:bg-gray-100 hover:text-[#FB4B02]"
+                      }`
+                    }
+                  >
+                    {item.name}
+                  </NavLink>
+                </li>
+              ))}
+
+              <li>
+                <NavLink
+                  to="/cart"
+                  onClick={() => setMenuOpen(false)}
+                  className="block rounded-lg px-3 py-3 text-gray-700 transition hover:bg-gray-100 hover:text-[#FB4B02]"
+                >
+                  🛒 Cart ({items.length})
+                </NavLink>
+              </li>
+            </ul>
+          </div>
         </div>
       )}
     </header>
