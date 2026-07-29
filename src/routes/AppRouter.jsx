@@ -10,19 +10,23 @@ const Checkout = lazy(() => import("../pages/Checkout"));
 const NotFound = lazy(() => import("../pages/NotFound"));
 const AboutUS = lazy(() => import("../pages/AboutUS"));
 const CategoryProducts = lazy(() => import("../pages/CategoryProducts"));
+const Wishlist = lazy(() => import("../pages/Wishlist"));
+const AllProduct = lazy(() => import("../pages/AllProduct"));
+
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <Layout />,
+    errorElement: <NotFound />,
     children: [
       {
         index: true,
         element: <Home />,
       },
-           {
+      {
         path: "category/:categoryName",
-        element: <CategoryProducts/>,
+        element: <CategoryProducts />,
       },
       {
         path: "product/:id",
@@ -40,11 +44,15 @@ const router = createBrowserRouter([
         path: "checkout",
         element: <Checkout />,
       },
+      {
+        path: "Wishlist",
+        element: <Wishlist />,
+      },
+      {
+        path: "all-products",
+        element: <AllProduct />,
+      },
     ],
-  },
-  {
-    path: "*",
-    element: <NotFound />,
   },
 ]);
 
