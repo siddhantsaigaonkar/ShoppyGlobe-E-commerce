@@ -90,44 +90,38 @@ http://localhost:5173
 
 ##  Screenshots
 
->  screenshots of project here.
-
-
 ### Home Page
 
-![alt text](screenshot/home.png)
+![Home Page](screenshot/home.png)
 
 
 ### About-us Page
 
-![alt text](screenshot/about-us.png)
+![About Us Page](screenshot/about-us.png)
 
 ### All-Product Page
 
-![alt text](screenshot/all-product.png)
+![All Products Page](screenshot/all-product.png)
 
 
 ### Product Details
 
-![alt text](screenshot/productDetail.png)
+![Product Details Page](screenshot/productDetail.png)
 
 ### Cart
 
-![alt text](screenshot//cart.png)
+![Cart Page](screenshot/cart.png)
 
 ### Wishlist
 
-![alt text](screenshot/wishlist.png)
+![Wishlist Page](screenshot/wishlist.png)
 
 ### Checkout
 
-![alt text](screenshot/checkout.png)
+![Checkout Page](screenshot/checkout.png)
 
 ---
 
-
-
-### API
 
 ##  API Used
 
