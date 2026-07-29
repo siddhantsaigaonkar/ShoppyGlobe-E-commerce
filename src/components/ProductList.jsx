@@ -4,57 +4,63 @@ import Loader from "./Loader";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Grid } from "swiper/modules";
-import "swiper/css/grid";
 
 import "swiper/css";
 import "swiper/css/navigation";
+import "swiper/css/grid";
 
 export default function ProductList() {
-  const { products, loading, error } = useProducts();
+  const { products = [], loading, error } = useProducts();
 
-  if (error) return <h2>{error}</h2>;
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center py-20">
+        <Loader />
+      </div>
+    );
+  }
+
+  if (error) {
+    return <h2 className="text-center text-red-500 text-xl">{error}</h2>;
+  }
 
   return (
     <section className="max-w-7xl mx-auto px-4 py-10">
-      {loading ? (
-        <div className="flex justify-center items-center">
-          <Loader />
-        </div>
-      ) : (
-        <>
-          <h2 className="mb-8 text-3xl font-bold">Featured Products</h2>
+      <h2 className="mb-8 text-3xl font-bold">Featured Products</h2>
 
-          <Swiper
-            modules={[Navigation, Grid]}
-            navigation
-            spaceBetween={20}
-            grid={{
-              rows: 2,
-              fill: "row",
-            }}
-            breakpoints={{
-              320: {
-                slidesPerView: 2,
-              },
-              640: {
-                slidesPerView: 2,
-              },
-              768: {
-                slidesPerView: 3,
-              },
-              1024: {
-                slidesPerView: 5,
-              },
-            }}
-          >
-            {products.map((product) => (
-              <SwiperSlide key={product.id} className="h-auto!">
-                <ProductCard product={product} />
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </>
-      )}
+      <Swiper
+        modules={[Navigation, Grid]}
+        navigation
+        spaceBetween={10}
+        grid={{
+          rows: 2,
+          fill: "row",
+        }}
+        breakpoints={{
+          320: {
+            slidesPerView: 2,
+            spaceBetween: 10,
+          },
+          640: {
+            slidesPerView: 2,
+            spaceBetween: 10,
+          },
+          768: {
+            slidesPerView: 3,
+            spaceBetween: 20,
+          },
+          1024: {
+            slidesPerView: 5,
+            spaceBetween: 20,
+          },
+        }}
+      >
+        {products.map((product) => (
+          <SwiperSlide key={product.id} className="h-auto!">
+            <ProductCard product={product} />
+          </SwiperSlide>
+        ))}
+      </Swiper>
     </section>
   );
 }
