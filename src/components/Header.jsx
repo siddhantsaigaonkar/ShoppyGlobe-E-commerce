@@ -20,7 +20,7 @@ function Header() {
       path: "/",
     },
     {
-      name: "About",
+      name: "About us",
       path: "/about-us",
     },
     {

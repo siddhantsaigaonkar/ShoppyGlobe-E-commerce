@@ -4,17 +4,17 @@ import './index.css'
 import { RouterProvider } from 'react-router-dom'
 import router from './routes/AppRouter'
 import { Provider } from 'react-redux'
-import { store } from './app/store'
+import { store, persistor } from "./app/store";
+import { PersistGate } from 'redux-persist/integration/react'
 
 
 
 
-createRoot(document.getElementById('root')).render(
-  
+
+createRoot(document.getElementById("root")).render(
   <Provider store={store}>
-
-
-    <RouterProvider router={router} />
-    </Provider>
-
-)
+    <PersistGate loading={null} persistor={persistor}>
+      <RouterProvider router={router} />
+    </PersistGate>
+  </Provider>
+);
