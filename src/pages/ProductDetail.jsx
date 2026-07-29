@@ -15,7 +15,7 @@ export default function ProductDetail() {
 
   const { products, loading, error } = useProducts();
 
-  // Find the product whose id matches the URL parameter
+
   const product = products.find((item) => item.id === Number(id));
 
   if (loading) {
@@ -50,9 +50,11 @@ export default function ProductDetail() {
   return (
     <div className="mx-auto max-w-7xl px-5 py-5">
       <div className="grid gap-10 lg:grid-cols-2">
+
+        
         {/* IMAGE */}
         <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-lg">
-          <div className="flex items-center justify-center rounded-xl bg-gradient-to-br from-gray-50 to-gray-100 p-6">
+          <div className="flex items-center justify-center rounded-xl bg-linear-to-br from-gray-50 to-gray-100 p-6">
             <img
               src={product.thumbnail}
               alt={product.title}
