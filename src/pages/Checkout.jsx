@@ -89,7 +89,8 @@ return (
                 name="fullName"
                 onChange={handleChange}
                 placeholder="John Doe"
-                className="w-full rounded-lg border px-4 py-3 outline-none transition focus:border-orange-500"
+                // className="w-full rounded-lg border px-4 py-3 outline-none transition focus:border-orange-500"
+                className="mt-2 w-full rounded-xl border border-gray-300 p-3 outline-none focus:border-orange-500 transition"
               />
             </div>
 
@@ -102,7 +103,7 @@ return (
                 name="email"
                 onChange={handleChange}
                 placeholder="john@gmail.com"
-                className="w-full rounded-lg border px-4 py-3 outline-none transition focus:border-orange-500"
+                className="mt-2 w-full rounded-xl border border-gray-300 p-3 outline-none focus:border-orange-500 transition"
               />
             </div>
 
@@ -114,7 +115,7 @@ return (
                 name="phone"
                 onChange={handleChange}
                 placeholder="+91 9876543210"
-                className="w-full rounded-lg border px-4 py-3 outline-none transition focus:border-orange-500"
+                className="mt-2 w-full rounded-xl border border-gray-300 p-3 outline-none focus:border-orange-500 transition"
               />
             </div>
 
@@ -126,7 +127,7 @@ return (
                 name="city"
                 onChange={handleChange}
                 placeholder="Mumbai"
-                className="w-full rounded-lg border px-4 py-3 outline-none transition focus:border-orange-500"
+                className="mt-2 w-full rounded-xl border border-gray-300 p-3 outline-none focus:border-orange-500 transition"
               />
             </div>
           </div>
@@ -140,7 +141,7 @@ return (
               name="address"
               onChange={handleChange}
               placeholder="Enter your complete address..."
-              className="w-full rounded-lg border px-4 py-3 outline-none transition focus:border-orange-500"
+              className="mt-2 w-full rounded-xl border border-gray-300 p-3 outline-none focus:border-orange-500 transition"
             />
           </div>
 
@@ -152,7 +153,7 @@ return (
               name="pincode"
               onChange={handleChange}
               placeholder="400001"
-              className="w-full rounded-lg border px-4 py-3 outline-none transition focus:border-orange-500"
+              className="mt-2 w-full rounded-xl border border-gray-300 p-3 outline-none focus:border-orange-500 transition"
             />
           </div>
 
