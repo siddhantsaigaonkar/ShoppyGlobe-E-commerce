@@ -95,25 +95,33 @@ http://localhost:5173
 
 ### Home Page
 
-![alt text](image.png)
+![alt text](screenshot/home.png)
 
+
+### About-us Page
+
+![alt text](screenshot/about-us.png)
+
+### All-Product Page
+
+![alt text](screenshot/all-product.png)
 
 
 ### Product Details
 
-![alt text](image-1.png)
+![alt text](screenshot/productDetail.png)
 
 ### Cart
 
-![alt text](image-2.png)
+![alt text](screenshot//cart.png)
 
 ### Wishlist
 
-![alt text](image-4.png)
+![alt text](screenshot/wishlist.png)
 
 ### Checkout
 
-![alt text](image-3.png)
+![alt text](screenshot/checkout.png)
 
 ---
 
