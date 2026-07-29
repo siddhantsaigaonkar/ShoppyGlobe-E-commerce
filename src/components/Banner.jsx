@@ -1,16 +1,20 @@
 import React from "react";
-import banner1 from "../assets/banner1.png";
+import banner1 from "../assets/banner.png";
 import mobileBanner1 from "../assets/mobileBanner1.png";
 import tabletBanner from "../assets/tabletBanner.png";
 
 export default function Banner() {
   return (
     <div>
-      <img
-        src={mobileBanner1}
-        alt="Mobile Banner"
-        className="block md:hidden w-full h-[450px] sm:h-[450px] object-cover"
-      />
+
+
+      <div className="block md:hidden w-full h-[450] overflow-hidden">
+        <img
+          src={mobileBanner1}
+          alt="ShoppyGlobe Banner"
+          className="block md:hidden h-fit w-full aspect-4/5 object-cover"
+        />
+      </div>
 
       <img
         src={tabletBanner}
