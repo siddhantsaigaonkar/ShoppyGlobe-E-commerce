@@ -23,6 +23,8 @@ export default function WishlistItem({ item }) {
       <div className="bg-gray-100">
         <img
           src={item.thumbnail}
+          alt={item.title}
+          loading="lazy"
           className="mx-auto  h-35 md:h-50 object-contain"
         />
         {/* Discount */}
