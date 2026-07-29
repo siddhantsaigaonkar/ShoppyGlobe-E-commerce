@@ -31,7 +31,7 @@ function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-md relative">
+    <header className="sticky top-0 z-50 bg-white shadow-md">
       <div className="mx-auto flex max-w-[1400px] h-[70px] items-center justify-between px-4 py-2">
         {/* Logo */}
         <Link to="/">
@@ -116,44 +116,9 @@ function Header() {
         </div>
       </div>
 
-      {/* Mobile Navigation */}
       {/* {menuOpen && (
-        <div className="mx-4 mb-4 rounded-xl bg-white shadow-lg md:hidden">
-          <ul className="flex flex-col p-4">
-            {navItems.map((item) => (
-              <li key={item.name}>
-                <NavLink
-                  to={item.path}
-                  onClick={() => setMenuOpen(false)}
-                  className={({ isActive }) =>
-                    `block rounded-lg px-3 py-3 transition ${
-                      isActive
-                        ? "bg-orange-50 font-semibold text-[#FB4B02]"
-                        : "text-gray-700 hover:bg-gray-100 hover:text-[#FB4B02]"
-                    }`
-                  }
-                >
-                  {item.name}
-                </NavLink>
-              </li>
-            ))}
-
-            <li>
-              <NavLink
-                to="/cart"
-                onClick={() => setMenuOpen(false)}
-                className="block rounded-lg px-3 py-3 text-gray-700 transition hover:bg-gray-100 hover:text-[#FB4B02]"
-              >
-                🛒 Cart (0)
-              </NavLink>
-            </li>
-          </ul>
-        </div>
-      )} */}
-
-      {menuOpen && (
-        <div className="absolute top-full left-0 w-full bg-white shadow-lg z-50 md:hidden">
-          <div className="mx-4 my-4 rounded-xl bg-white">
+        <div className="absolute top-full right-0 w-1/2 h-full  bg-white shadow-lg z-50 md:hidden">
+          <div className="mx-4 my-4 rounded-xl bg-white h-full">
             <ul className="flex flex-col p-4">
               {navItems.map((item) => (
                 <li key={item.name}>
@@ -184,6 +149,40 @@ function Header() {
               </li>
             </ul>
           </div>
+        </div>
+      )} */}
+
+      {menuOpen && (
+        <div className="fixed  right-0 w-2/3 h-full bg-[#FFF8F3] shadow-2xl border-l border-orange-100 z-50">
+          <ul className="flex flex-col p-4">
+            {navItems.map((item) => (
+              <li key={item.name}>
+                <NavLink
+                  to={item.path}
+                  onClick={() => setMenuOpen(false)}
+                  className={({ isActive }) =>
+                    `block rounded-lg px-3 py-3 ${
+                      isActive
+                        ? "bg-orange-50 font-semibold text-[#FB4B02]"
+                        : "text-gray-700 hover:bg-gray-100 hover:text-[#FB4B02]"
+                    }`
+                  }
+                >
+                  {item.name}
+                </NavLink>
+              </li>
+            ))}
+
+            <li>
+              <NavLink
+                to="/cart"
+                onClick={() => setMenuOpen(false)}
+                className="block rounded-lg px-3 py-3 hover:bg-gray-100 hover:text-[#FB4B02]"
+              >
+                🛒 Cart ({items.length})
+              </NavLink>
+            </li>
+          </ul>
         </div>
       )}
     </header>
