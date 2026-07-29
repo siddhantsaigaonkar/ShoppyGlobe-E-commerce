@@ -64,7 +64,7 @@ export default function Cart() {
 
         {/* Order Summary */}
 
-        <div className="sticky top-24 h-fit rounded-2xl border border-gray-200 bg-white p-7 shadow-lg">
+        <div className="sticky top-24 h-fit rounded-2xl border border-gray-200 bg-white p-3 shadow-lg">
           <h2 className="mb-6 text-2xl font-bold">Order Summary</h2>
 
           <div className="space-y-5">
@@ -96,12 +96,12 @@ export default function Cart() {
 
             <Link
               to="/checkout"
-              className="mt-5 block rounded-xl bg-[#FB4B02] py-4 text-center text-lg font-semibold text-white transition hover:bg-orange-600"
+              className="mt-5 block rounded-xl bg-[#FB4B02] py-3 text-center text-lg font-semibold text-white transition hover:bg-orange-600"
             >
               Proceed To Checkout
             </Link>
 
-            <div className="rounded-xl border bg-gray-50 p-4">
+            <div className="rounded-xl border bg-gray-50 p-3">
               <p className="text-sm text-gray-600">
                 🚚 Free Shipping on all orders
               </p>
