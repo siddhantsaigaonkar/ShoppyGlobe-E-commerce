@@ -1,37 +1,96 @@
 #  ShoppyGlobe
 
-A modern and responsive e-commerce web application built with **React**, **Redux Toolkit**, **React Router**, and **Tailwind CSS**. ShoppyGlobe allows users to browse products, search by name, manage their cart and wishlist, and complete a simple checkout experience.
-
+A modern and responsive e-commerce web application built using **React**, **Vite**, **Redux Toolkit**, **React Router**, and **Tailwind CSS**. ShoppyGlobe allows users to browse products, search by name, manage their cart and wishlist, and complete a simple checkout experience.
 
 ##  GitHub Repository
 
-Repository: [ShoppyGlobe-E-commerce](https://github.com/siddhantsaigaonkar/ShoppyGlobe-E-commerce)
+**Repository:** [ShoppyGlobe-E-commerce](https://github.com/siddhantsaigaonkar/ShoppyGlobe-E-commerce)
 
 ---
 
 ##  Features
 
--  Browse all products
--  Search products by name
--  Add and remove products from Wishlist
--  Add products to Cart
--  Increase/Decrease product quantity
--  Remove items from Cart
--  Responsive Checkout page
--  Product Details page
--  Product Specifications
--  Product Reviews
--  Fully Responsive Design
--  Mobile Navigation Menu
--  Automatic Scroll to Top on route change
--  Custom 404 Page
--  Fast and optimized UI
+- Home page with banner and featured products
+- Product listing from DummyJSON API
+- Product details page
+- Search products using Redux
+- Category-wise product filtering
+- Shopping cart with quantity management
+- Wishlist functionality
+- Dummy checkout page
+- Responsive design
+- Lazy loading with React.lazy and Suspense
+- Image lazy loading
+- Custom hook for data fetching
+- 404 Not Found page
+
+
+---
+
+## 🛠️ Tech Stack
+
+- React
+- Vite
+- React Router DOM
+- Redux Toolkit
+- Redux Persist
+- Tailwind CSS
+- Swiper.js
+- Lucide React
+- DummyJSON API
+
+---
+
+
+## 📋 Prerequisites
+
+Before running the project, make sure you have installed:
+
+- Node.js (v18 or above)
+- npm
+- Git
+
+---
+
+## ⚙️ Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/siddhantsaigaonkar/ShoppyGlobe-E-commerce.git
+```
+
+### 2. Navigate to the project folder
+
+```bash
+cd ShoppyGlobe-E-commerce
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+### 5. Open the application
+
+Open your browser and visit:
+
+```
+http://localhost:5173
+```
 
 ---
 
 ##  Screenshots
 
-> Add screenshots of your project here.
+>  screenshots of project here.
 
 
 ### Home Page
@@ -58,42 +117,17 @@ Repository: [ShoppyGlobe-E-commerce](https://github.com/siddhantsaigaonkar/Shopp
 
 ---
 
-##  Tech Stack
 
-### Frontend
-
-- React
-- React Router DOM
-- Redux Toolkit
-- Tailwind CSS
-- Lucide React
-- Swiper.js
 
 ### API
 
-- DummyJSON API
+##  API Used
 
 - [DummyJSON Products API](https://dummyjson.com/products)
 
 ---
 
-##  Installation
 
-Clone the repository
-
-```bash
-git clone https://github.com/siddhantsaigaonkar/ShoppyGlobe-E-commerce.git
-```
-
-```bash
-npm install
-```
-
-Start the development server
-
-```bash
-npm run dev
-```
 
 ---
 
@@ -169,7 +203,7 @@ Optimized for
 
 **Siddhant Saigaonkar**
 
-GitHub: https://github.com/siddhantsaigaonkar
+GitHub: [@siddhantsaigaonkar](https://github.com/siddhantsaigaonkar)
 
 ---
 
