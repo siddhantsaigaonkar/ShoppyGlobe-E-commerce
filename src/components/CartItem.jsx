@@ -15,7 +15,7 @@ export default function CartItem({ item }) {
   ).toFixed(2);
 
   return (
-    <div className="group rounded-2xl border border-gray-200 bg-white p-3 md:p-3 shadow-sm transition-all duration-300 hover:shadow-lg">
+    <div className="group rounded-2xl border border-gray-200 bg-white p-2 md:p-3 shadow-sm transition-all duration-300 hover:shadow-lg">
       <div className="flex flex-row gap-2 md:flex-row">
         {/* Image */}
 
@@ -23,6 +23,7 @@ export default function CartItem({ item }) {
           <img
             src={item.thumbnail}
             alt={item.title}
+            loading="lazy"
             className="h-32 object-contain transition duration-300 "
           />
 
@@ -37,14 +38,16 @@ export default function CartItem({ item }) {
           <div>
             <p className="text-sm text-gray-500">{item.brand}</p>
 
-            <h2 className="mt-1 text-md md:text-xl font-bold">{item.title}</h2>
+            <h2 className="mt-1 text-sm md:text-xl font-bold">{item.title}</h2>
 
             <div className="mt-1 md:mt-4 flex items-center gap-3">
-              <span className="text-2xl font-bold text-[#FB4B02]">
+              <span className="text-xl font-bold text-[#FB4B02]">
                 ${discountedPrice}
               </span>
 
-              <span className="text-gray-400 line-through">${item.price}</span>
+              <span className="text-gray-400 line-through text-sm">
+                ${item.price}
+              </span>
             </div>
           </div>
           <button
