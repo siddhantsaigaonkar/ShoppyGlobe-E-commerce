@@ -21,7 +21,8 @@ import { toggleWishlist } from "../features/wishlist/wishlistSlice";
     (product.price * product.discountPercentage) / 100
   ).toFixed(2);
 
-  return (   <div className="group overflow-hidden rounded border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:shadow-xl">
+  return (
+    <div className="group overflow-hidden rounded border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:shadow-xl">
       {/* Image */}
       <div className="relative bg-gray-100">
         <img
@@ -77,22 +78,24 @@ import { toggleWishlist } from "../features/wishlist/wishlistSlice";
             ${discountedPrice}
           </span>
 
-          <span className="text-gray-400 line-through text-sm">${product.price}</span>
+          <span className="text-gray-400 line-through text-sm">
+            ${product.price}
+          </span>
         </div>
 
         {/* Buttons */}
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-1 md:gap-2">
           <Link
             to={`/product/${product.id}`}
-            className="rounded-lg border border-[#FB4B02] py-1 text-center font-medium text-[#FB4B02] transition hover:bg-[#FB4B02] hover:text-white"
+            className="rounded-sm border border-[#FB4B02] py-1 px-2 text-center font-medium text-[#FB4B02] transition hover:bg-[#FB4B02] hover:text-white"
           >
             View
           </Link>
 
           <button
             onClick={handleAddToCart}
-            className="flex items-center justify-center gap-2 rounded-lg bg-[#FB4B02] py-1 font-medium text-white transition hover:bg-orange-700"
+            className="flex items-center justify-center gap-1 rounded-sm bg-[#FB4B02] py-1 px-2 font-medium text-white transition hover:bg-orange-700"
           >
             <ShoppingCart size={16} />
             Add
@@ -100,7 +103,6 @@ import { toggleWishlist } from "../features/wishlist/wishlistSlice";
         </div>
       </div>
     </div>
- 
   );
 }
 

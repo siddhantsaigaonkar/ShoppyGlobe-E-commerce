@@ -19,7 +19,7 @@ export default function WishlistItem({ item }) {
   };
 
   return (
-    <div className="group overflow-hidden rounded border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:shadow-xl h-[310px] md:h-[400px] relative">
+    <div className="group overflow-hidden rounded border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:shadow-xl h-fit relative">
       <div className="bg-gray-100">
         <img
           src={item.thumbnail}
@@ -38,13 +38,15 @@ export default function WishlistItem({ item }) {
           <X size={18} fill="currentColor" />
         </button>
       </div>
-      <div className="px-2">
-        <p className="text-gray-500">{item.brand}</p>
-        <h2 className="mt-1 text-md font-bold line-clamp-1">{item.title}</h2>
+      <div className="p-2 h-[170px] md:h-[180px] flex flex-col justify-evenly ">
+        <p className="text-gray-500 text-sm">{item.brand}</p>
+        <h2 className="mt-1 text-md font-bold line-clamp-1 text-sm">
+          {item.title}
+        </h2>
 
         {/* Rating */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 rounded bg-green-100 px-2 py-1">
+          <div className="flex items-center gap-1 rounded bg-green-100 p-1">
             <Star size={15} className="fill-yellow-400 text-yellow-400" />
 
             <span className="text-sm font-medium">{item.rating}</span>
@@ -59,19 +61,19 @@ export default function WishlistItem({ item }) {
             ${discountedPrice}
           </span>
 
-          <span className="text-gray-400 line-through">${item.price}</span>
+          <span className="text-gray-400 line-through text-sm">${item.price}</span>
         </div>
         <div className="mt-2 flex gap-3">
           <Link
             to={`/product/${item.id}`}
-            className="flex-1 rounded border border-[#FB4B02] py-2 text-center text-[#FB4B02]"
+            className="flex-1 rounded border border-[#FB4B02] py-1 text-center text-[#FB4B02]"
           >
             View
           </Link>
 
           <button
             onClick={moveToCart}
-            className="flex-1 rounded bg-[#FB4B02] py-2 text-white"
+            className="flex-1 rounded bg-[#FB4B02] py-1 text-white"
           >
             <ShoppingCart className="mx-auto" size={18} />
           </button>

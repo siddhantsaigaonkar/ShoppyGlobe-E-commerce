@@ -2,7 +2,7 @@ import { createBrowserRouter } from "react-router-dom";
 
 import { lazy } from "react";
 
-const Layout = lazy(()=> import("../layouts/Layout") )
+import Layout from "../layouts/Layout";
 const Home = lazy(() => import("../pages/Home"));
 const ProductDetail = lazy(() => import("../pages/ProductDetail"));
 const Cart = lazy(() => import("../pages/Cart"));
@@ -45,7 +45,7 @@ const router = createBrowserRouter([
         element: <Checkout />,
       },
       {
-        path: "Wishlist",
+        path: "wishlist",
         element: <Wishlist />,
       },
       {

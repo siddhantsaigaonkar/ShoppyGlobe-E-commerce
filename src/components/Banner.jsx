@@ -8,7 +8,7 @@ export default function Banner() {
     <div>
 
 
-      <div className="block md:hidden w-full h-[450px] overflow-hidden">
+      <div className="block md:hidden w-full h-[420px] overflow-hidden">
         <img
           src={mobilebanner}
           alt="ShoppyGlobe Banner"

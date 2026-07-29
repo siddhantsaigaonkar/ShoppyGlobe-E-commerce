@@ -23,10 +23,10 @@ export default function Wishlist() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-5 py-10">
-      <h1 className="mb-10 text-4xl font-bold">My Wishlist</h1>
+    <div className="mx-auto max-w-7xl px-2 py-10">
+      <h1 className="mb-5 text-4xl font-bold">My Wishlist</h1>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+      <div className="grid gap-2 md:gap-3 grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {wishlist.map((item) => (
           <WishlistItem key={item.id} item={item} />
         ))}

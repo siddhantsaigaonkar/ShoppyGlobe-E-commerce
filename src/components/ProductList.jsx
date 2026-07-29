@@ -25,8 +25,8 @@ export default function ProductList() {
   }
 
   return (
-    <section className="max-w-7xl mx-auto px-4 py-10">
-      <h2 className="mb-8 text-3xl font-bold">Featured Products</h2>
+    <section className="max-w-7xl mx-auto px-4 py-5">
+      <h2 className="mb-4 text-3xl font-bold">Featured Products</h2>
 
       <Swiper
         modules={[Navigation, Grid]}
