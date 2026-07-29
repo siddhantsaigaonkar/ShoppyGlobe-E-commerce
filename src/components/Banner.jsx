@@ -1,6 +1,6 @@
 import React from "react";
 import banner1 from "../assets/banner.png";
-import mobileBanner1 from "../assets/mobileBanner1.png";
+import mobilebanner from "../assets/mobilebanner.png";
 import tabletBanner from "../assets/tabletBanner.png";
 
 export default function Banner() {
@@ -8,11 +8,12 @@ export default function Banner() {
     <div>
 
 
-      <div className="block md:hidden w-full h-[450] overflow-hidden">
+      <div className="block md:hidden w-full h-[450px] overflow-hidden">
         <img
-          src={mobileBanner1}
+          src={mobilebanner}
           alt="ShoppyGlobe Banner"
-          className="block md:hidden h-fit w-full aspect-4/5 object-cover"
+          className="block md:hidden h-full w-full object-cover object-top"
+          
         />
       </div>
 
